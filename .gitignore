@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Virtual environment
+venv/
+
+# External repos (clone separately)
+Manga-Panel-Extractor/
+comic-text-detector/
+
+# Data & models
+data/
+
+# Test/debug output
+*_output/
+debug/
+
+# Research notes
+research/
+
+# Scratch test scripts
+test_*.py
+
+# Claude Code settings
+.claude/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

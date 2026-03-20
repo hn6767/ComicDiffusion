@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comicdiffusion"
+version = "0.1.0"
+description = "Manga-to-photorealistic diffusion pipeline using SDXL"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "diffusers>=0.27",
+    "transformers>=4.36",
+    "accelerate>=0.25",
+    "safetensors>=0.4",
+    "controlnet-aux>=0.0.7",
+    "insightface",
+    "easyocr>=1.7",
+    "onnxruntime-gpu>=1.16",
+    "opencv-python-headless>=4.8",
+    "Pillow>=10.0",
+    "numpy>=1.24",
+    "PyMuPDF>=1.23",
+    "rarfile>=4.1",
+    "pyyaml>=6.0",
+    "click>=8.1",
+    "tqdm>=4.66",
+    "scipy>=1.11",
+    "pydantic>=2.5",
+]
+
+[project.scripts]
+comicdiffusion = "comicdiffusion.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["comicdiffusion*"]

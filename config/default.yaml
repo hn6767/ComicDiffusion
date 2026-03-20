@@ -1,0 +1,53 @@
+# ComicDiffusion default configuration
+
+# Reading direction for panel ordering
+reading_order: rtl  # rtl for manga, ltr for western comics
+
+# Panel segmentation
+segmentation:
+  min_panel_area_ratio: 0.01    # Minimum panel area as fraction of page
+  max_panel_area_ratio: 0.95    # Maximum panel area as fraction of page
+  border_thickness: 3           # Expected border thickness in pixels
+  merge_distance: 10            # Merge panels closer than this (pixels)
+
+# Text/bubble detection
+bubbles:
+  min_area: 500                 # Minimum text region area in pixels
+  max_area_ratio: 0.3           # Maximum region area as fraction of panel
+  circularity_threshold: 0.3    # Minimum circularity for bubble candidates
+  kernel_size: 5                # Morphological kernel size
+  inpaint_radius: 5             # TELEA inpainting radius
+
+# Diffusion (two-pass: Canny ControlNet + refinement)
+diffusion:
+  model_id: "SG161222/RealVisXL_V5.0"
+
+  # Pass 1: Canny ControlNet — high strength converts style,
+  # Canny edges preserve composition without carrying anime style
+  num_inference_steps: 40
+  strength: 0.95                  # Very high — near full regeneration
+  guidance_scale: 7.5
+  controlnet_canny_scale: 0.5     # Moderate Canny weight
+  controlnet_canny_end: 0.4       # Canny guides early steps only, then fades
+
+  # Pass 2: Low-strength refinement polishes artifacts
+  refine_steps: 25
+  refine_strength: 0.3
+  refine_guidance_scale: 5.0
+
+  # VRAM management
+  enable_cpu_offload: true
+  enable_vae_tiling: true
+  dtype: float16
+
+# Character consistency
+characters:
+  face_detection_threshold: 0.5
+  similarity_threshold: 0.6
+  model_name: "antelopev2"
+
+# Output
+output:
+  format: auto                  # auto, png, jpg, cbz, pdf
+  jpeg_quality: 95
+  save_intermediates: false
